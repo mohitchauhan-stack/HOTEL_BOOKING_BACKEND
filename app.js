@@ -1,48 +1,45 @@
 const express = require("express");
 const app = express();
 
-const path = require("path");
-
 const mongoose = require("mongoose");
-const Listing = require("./models/listing");
 
+const Listing = require("./models/listing.js");
+
+// DB - CONNECTION
 main()
   .then(() => {
-    console.log("connected to DB");
+    console.log("connected to db");
   })
-  .catch((err) => console.log(err));
-
+  .catch((err) => {
+    console.log(err);
+  });
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
+  mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
 }
 
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
-
+// INDEX - ROUTE
 app.get("/", (req, res) => {
-  res.send("Root here ");
+  res.send("Hi, Iam root");
 });
 
-// INDEX - Route
-app.get("/listing", async (req, res) => {
-  const allListing = await Listing.find({});
-  res.render("./listing/index.ejs", { allListing });
+// TEST - LISTING - ROUTE
+app.get("/testListing", async (req, res) => {
+  let sampleListing = new Listing({
+    title: "I am the Title.",
+    description: "I am the description.",
+    image: {
+      url: "I am URL",
+    },
+    price: 12000,
+    location: "I am the Location.",
+    contry: "I am the Contry.",
+  });
+
+  await sampleListing.save();
+  console.log("sample was saved");
+  res.send("successfull testing");
 });
-
-// app.get("/sample", async (req, res) => {
-//   let sampleListing = new Listing({
-//     title: "My Sweet Home",
-//     description: "This is a description",
-//     price: 1200,
-//     location: "Delhi, India",
-//     country: "India",
-//   });
-
-//   await sampleListing.save();
-//   console.log("sample was saved");
-//   res.send("successfull testing");
-// });
 
 app.listen(8080, () => {
-  console.log("Server on port 8080");
+  console.log("server is listening on port 8080.");
 });
