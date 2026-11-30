@@ -1,34 +1,88 @@
 const mongoose = require("mongoose");
 
-const Schema = mongoose.Schema;
-
-const listingSchema = new Schema({
+const listingSchema = new mongoose.Schema({
   title: {
     type: String,
     required: true,
   },
-  description: String,
+  description: {
+    type: String,
+    required: true,
+  },
   image: {
     filename: {
       type: String,
-      default: "listingimage",
+      required: true,
+      default: "some file",
     },
 
     url: {
       type: String,
-      default:
-        "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-
       set: (v) =>
         v === ""
-          ? "https://unsplash.com/photos/3d-render-of-luxury-hotel-lobby-and-reception-FNAURWZ6Mqc"
+          ? "https://plus.unsplash.com/premium_photo-1661964071015-d97428970584?q=80&w=1620&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           : v,
     },
   },
-  price: Number,
-  location: String,
-  country: String,
+  price: {
+    type: Number,
+    required: true,
+  },
+
+  location: {
+    type: String,
+    required: true,
+  },
+
+  contry: {
+    type: String,
+    required: true,
+  },
 });
 
 const Listing = mongoose.model("Listing", listingSchema);
+
 module.exports = Listing;
+
+// ************************************************************************************************************************
+
+// const mongoose = require("mongoose");
+// const reviews = require("./review");
+// const { ref } = require("joi");
+// const Schema = mongoose.Schema;
+
+// const listingSchema = new Schema({
+//   title: {
+//     type: String,
+//     required: true,
+//   },
+//   description: String,
+//   image: {
+//     filename: {
+//       type: String,
+//       default: "listingimage",
+//     },
+//     url: {
+//       type: String,
+//       default:
+//         "https://plus.unsplash.com/premium_photo-1661964402307-02267d1423f5?q=80&w=2146&auto=format&fit=crop",
+//       set: (v) =>
+//         v === ""
+//           ? "https://plus.unsplash.com/premium_photo-1661964402307-02267d1423f5?q=80&w=2146&auto=format&fit=crop"
+//           : v,
+//     },
+//   },
+//   price: Number,
+//   location: String,
+//   country: String,
+//   reviews: [
+//     {
+//       type: Schema.Types.ObjectId,
+//       ref: "Review",
+//     },
+//   ],
+// });
+
+// const Listing = mongoose.model("Listing", listingSchema);
+
+// module.exports = Listing;
