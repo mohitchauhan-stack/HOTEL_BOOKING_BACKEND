@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create</title>
+  </head>
+  <body>
+    <h1>New List</h1>
+    <br />
+
+    <form method="POST" action="/listings">
+      <label for="title">Title</label>
+      <br />
+      <input
+        type="text"
+        name="list[title]"
+        id="title"
+        placeholder="enter title"
+      />
+      <br />
+      <br />
+
+      <label for="description">Description</label>
+      <br />
+      <textarea
+        name="list[description]"
+        id="description"
+        placeholder="enter description"
+      ></textarea>
+      <br />
+      <br />
+
+      <label for="price">Price</label>
+      <br />
+      <input
+        type="text"
+        name="list[price]"
+        id="price"
+        placeholder="enter price"
+      />
+      <br />
+      <br />
+
+      <label for="image">Image URL</label>
+      <br />
+      <input
+        type="text"
+        name="list[image]"
+        id="image"
+        placeholder="enter image"
+      />
+      <br />
+      <br />
+
+      <label for="location">Location</label>
+      <br />
+      <input
+        type="text"
+        name="list[location]"
+        id="location"
+        placeholder="enter location"
+      />
+      <br />
+      <br />
+
+      <label for="country">Country</label>
+      <br />
+      <input
+        type="text"
+        name="list[country]"
+        id="country"
+        placeholder="enter country"
+      />
+      <br />
+      <br />
+
+      <button>Create</button>
+    </form>
+  </body>
+</html>

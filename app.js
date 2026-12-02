@@ -7,6 +7,8 @@ const Listing = require("./models/listing.js");
 const path = require("path");
 
 app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.use(express.urlencoded({ extended: true }));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 main()
@@ -29,6 +31,26 @@ app.get("/", (req, res) => {
 app.get("/listings", async (req, res) => {
   const allListings = await Listing.find({});
   res.render("listings.ejs", { allListings });
+});
+
+// NEW - ROUTE ------------------------------------------------------------------------------------
+app.get("/listings/new", async (req, res) => {
+  res.render("new.ejs");
+});
+
+// CREATE - ROUTE ------------------------------------------------------------------------------------
+app.post("/listings", async (req, res) => {
+  const newListing = new Listing(req.body.list);
+  await newListing.save();
+  console.log(newListing);
+  res.redirect("/listings");
+});
+
+// SHOW - ROUTE ------------------------------------------------------------------------------------
+app.get("/listings/:id", async (req, res) => {
+  let { id } = req.params;
+  const list = await Listing.findById(id);
+  res.render("showList.ejs", { list });
 });
 
 // // TEST - LISTING - ROUTE -----------------------------------------------------------------------
