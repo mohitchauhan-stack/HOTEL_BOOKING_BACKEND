@@ -7,6 +7,10 @@
   </head>
   <body>
     <h1>All Listings</h1>
+    <form method="GET" action="/listings/new">
+      <button>New List</button>
+    </form>
+
     <ul>
       <% for(let list of allListings) { %>
         <a href="/listings/<%= list._id %>">

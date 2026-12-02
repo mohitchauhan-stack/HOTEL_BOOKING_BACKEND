@@ -12,8 +12,7 @@ const listingSchema = new mongoose.Schema({
   image: {
     filename: {
       type: String,
-      required: true,
-      default: "some file",
+      default: "listingimage",
     },
 
     url: {
