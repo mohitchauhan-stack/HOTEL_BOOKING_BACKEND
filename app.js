@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const Listing = require("./models/listing.js");
+const methodOverride = require("method-override");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 const path = require("path");
@@ -9,6 +10,7 @@ const path = require("path");
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 main()
@@ -44,6 +46,20 @@ app.post("/listings", async (req, res) => {
   await newListing.save();
   console.log(newListing);
   res.redirect("/listings");
+});
+
+// EDIT - ROUTE ------------------------------------------------------------------------------------
+app.get("/listings/:id/edit", async (req, res) => {
+  let { id } = req.params;
+  const list = await Listing.findById(id);
+  res.render("edit.ejs", { list });
+});
+
+// UPDATE - ROUTE ------------------------------------------------------------------------------------
+app.put("/listings/:id", async (req, res) => {
+  let { id } = req.params;
+  await Listing.findByIdAndUpdate(id, { ...req.body.list });
+  res.redirect(`/listings/${id}`);
 });
 
 // SHOW - ROUTE ------------------------------------------------------------------------------------
