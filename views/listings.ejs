@@ -3,25 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wanderlust</title>
+    <title>Home</title>
   </head>
   <body>
     <h1>All Listings</h1>
-    <form method="GET" action="/listings/new">
-      <button>New List</button>
+    <form action="/listings/new" method="GET">
+      <button>New list</button>
     </form>
-
     <ul>
-      <% for(let list of allListings) { %>
-        <a href="/listings/<%= list._id %>">
+     <% for(list of allListings){ %>
           <li>
+           <a href="/listings/<%= list._id %>">
             <%= list.title %>
+           </a>
           </li>
-        </a>
-
       <% } %>
-
     </ul>
-    
   </body>
 </html>

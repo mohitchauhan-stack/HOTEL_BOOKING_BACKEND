@@ -6,10 +6,9 @@
     <title>Edit</title>
   </head>
   <body>
-    <h1>Edit List</h1>
-    <br />
+    <h2>Edit list</h2>
 
-    <form method="POST" action="/listings/<%= list._id %>?_method=PUT">
+    <form action="/listings/<%= list._id %>?_method=PUT" method="POST">
       <label for="title">Title</label>
       <br />
       <input
@@ -18,14 +17,17 @@
         id="title"
         value="<%= list.title %>"
       />
+
       <br />
       <br />
 
       <label for="description">Description</label>
       <br />
+
       <textarea name="list[description]" id="description">
-        <%= list.description %>
-      </textarea>
+<%= list.description %></textarea
+      >
+
       <br />
       <br />
 
@@ -37,17 +39,7 @@
         id="price"
         value="<%= list.price %>"
       />
-      <br />
-      <br />
 
-      <label for="image">Image URL</label>
-      <br />
-      <input
-        type="text"
-        name="list[image]"
-        id="image"
-        value="<%= list.image.url %>"
-      />
       <br />
       <br />
 
@@ -59,6 +51,7 @@
         id="location"
         value="<%= list.location %>"
       />
+
       <br />
       <br />
 
@@ -70,6 +63,7 @@
         id="country"
         value="<%= list.country %>"
       />
+
       <br />
       <br />
 
