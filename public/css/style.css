@@ -1,3 +1,112 @@
 body {
-  background-color: brown;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  flex: 1;
+}
+
+.navbar {
+  height: 4rem;
+  backdrop-filter: blur(10px);
+  /* background-color: #fa6984; */
+}
+
+.fa-person-hiking {
+  color: #fa6984;
+  font-size: 2rem;
+}
+
+/* -- Footer -- */
+
+.footer_info {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 4rem;
+  background-color: #eeeeee;
+}
+
+.f_info_links a {
+  text-decoration: none;
+  color: #222;
+}
+
+.f_info_links a:hover {
+  text-decoration: underline;
+}
+
+/* -- Cards -- */
+.card {
+  border: none !important;
+  margin-bottom: 1rem;
+  transition: all 0.3s;
+}
+.card:hover {
+  scale: 1.01;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card-text p {
+  color: #222;
+  text-decoration: none;
+}
+
+.list_link {
+  text-decoration: none;
+}
+
+.card-img-overlay {
+  opacity: 0;
+  transition: all 0.3s;
+}
+.card-img-overlay:hover {
+  opacity: 0.1;
+  background-color: white;
+}
+
+/* -- New - From -- */
+.add_btn {
+  background-color: #fa6984 !important;
+  border: none !important;
+}
+.add_btn:hover {
+  background-color: #ff4f70 !important;
+}
+/* -- Edit - From -- */
+.edit_btn {
+  background-color: #fa6984 !important;
+  border: none !important;
+}
+.edit_btn:hover {
+  background-color: #ff4f70 !important;
+}
+
+/* -- Show - Page -- */
+.show_img {
+  height: 40vh;
+}
+
+.card_details {
+  list-style: none;
+}
+
+.delete_btn {
+  background-color: #ff4f70 !important;
+  border: none !important;
+}
+.delete_btn:hover {
+  background-color: #ff2d54 !important;
 }
