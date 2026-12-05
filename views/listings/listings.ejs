@@ -1,0 +1,17 @@
+<% layout("/layouts/boilerplate") %>
+  <body>
+    <h1>All Listings</h1>
+    <form action="/listings/new" method="GET">
+      <button>New list</button>
+    </form>
+    <ul>
+     <% for(list of allListings){ %>
+          <li>
+           <a href="/listings/<%= list._id %>">
+            <%= list.title %>
+           </a>
+          </li>
+      <% } %>
+    </ul>
+  </body>
+
