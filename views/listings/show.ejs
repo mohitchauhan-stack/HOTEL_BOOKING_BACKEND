@@ -1,0 +1,19 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+  <h1>List details</h1>
+  <ul>
+    <li><%= list.title %></li>
+    <li><%= list.description %></li>
+    <li><%= list.price %></li>
+    <li><%= list.location %></li>
+    <li><%= list.country %></li>
+  </ul>
+
+  <br />
+
+  <a href="/listings/<%= list._id %>/edit"> Edit </a>
+
+  <form action="/listings/<%= list._id %>?_method=DELETE" method="post">
+    <button>Delete</button>
+  </form>
+</body>

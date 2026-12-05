@@ -3,12 +3,15 @@ const app = express();
 const path = require("path");
 const Listings = require("./models/listing.js");
 const methodOverride = require("method-override");
+const ejsMate = require("ejs-mate");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
+app.engine("ejs", ejsMate);
+app.use(express.static(path.join("./public")));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
@@ -30,12 +33,12 @@ app.get("/", (req, res) => {
 // HOME - ROUTE ------------------------------------------------------------------------------------
 app.get("/listings", async (req, res) => {
   const allListings = await Listings.find({});
-  res.render("listings.ejs", { allListings });
+  res.render("./listings/listings.ejs", { allListings });
 });
 
 // NEW - ROUTE ------------------------------------------------------------------------------------
 app.get("/listings/new", async (req, res) => {
-  res.render("new.ejs");
+  res.render("./listings/new.ejs");
 });
 
 // CREATE - ROUTE ------------------------------------------------------------------------------------
@@ -49,7 +52,7 @@ app.post("/listings", async (req, res) => {
 app.get("/listings/:id/edit", async (req, res) => {
   let { id } = req.params;
   const list = await Listings.findById(id);
-  res.render("edit.ejs", { list });
+  res.render("./listings/edit.ejs", { list });
 });
 
 // UPDATE - ROUTE ------------------------------------------------------------------------------------
@@ -70,7 +73,7 @@ app.delete("/listings/:id", async (req, res) => {
 app.get("/listings/:id", async (req, res) => {
   let { id } = req.params;
   const list = await Listings.findById(id);
-  res.render("show.ejs", { list });
+  res.render("./listings/show.ejs", { list });
 });
 
 app.listen(8080, () => {
