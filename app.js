@@ -1,37 +1,35 @@
 const express = require("express");
 const app = express();
-const mongoose = require("mongoose");
-const Listing = require("./models/listing.js");
+const path = require("path");
+const Listings = require("./models/listing.js");
 const methodOverride = require("method-override");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
-const path = require("path");
-
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
+const mongoose = require("mongoose");
 main()
   .then(() => {
-    console.log("connected to db");
+    console.log("connected to DB");
   })
-  .catch((err) => {
-    console.log(err);
-  });
+  .catch((err) => console.log(err));
+
 async function main() {
-  mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
+  await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
 }
 
 // INDEX - ROUTE -----------------------------------------------------------------------------------
 app.get("/", (req, res) => {
-  res.send("Hi, Iam root");
+  res.send("iam root");
 });
 
 // HOME - ROUTE ------------------------------------------------------------------------------------
 app.get("/listings", async (req, res) => {
-  const allListings = await Listing.find({});
+  const allListings = await Listings.find({});
   res.render("listings.ejs", { allListings });
 });
 
@@ -42,51 +40,39 @@ app.get("/listings/new", async (req, res) => {
 
 // CREATE - ROUTE ------------------------------------------------------------------------------------
 app.post("/listings", async (req, res) => {
-  const newListing = new Listing(req.body.list);
-  await newListing.save();
-  console.log(newListing);
+  const newList = new Listings(req.body.list);
+  await newList.save();
   res.redirect("/listings");
 });
 
 // EDIT - ROUTE ------------------------------------------------------------------------------------
 app.get("/listings/:id/edit", async (req, res) => {
   let { id } = req.params;
-  const list = await Listing.findById(id);
+  const list = await Listings.findById(id);
   res.render("edit.ejs", { list });
 });
 
 // UPDATE - ROUTE ------------------------------------------------------------------------------------
 app.put("/listings/:id", async (req, res) => {
   let { id } = req.params;
-  await Listing.findByIdAndUpdate(id, { ...req.body.list });
+  await Listings.findByIdAndUpdate(id, { ...req.body.list });
   res.redirect(`/listings/${id}`);
+});
+
+// DELETE - ROUTE ------------------------------------------------------------------------------------
+app.delete("/listings/:id", async (req, res) => {
+  let { id } = req.params;
+  await Listings.findByIdAndDelete(id);
+  res.redirect("/listings");
 });
 
 // SHOW - ROUTE ------------------------------------------------------------------------------------
 app.get("/listings/:id", async (req, res) => {
   let { id } = req.params;
-  const list = await Listing.findById(id);
-  res.render("showList.ejs", { list });
+  const list = await Listings.findById(id);
+  res.render("show.ejs", { list });
 });
 
-// // TEST - LISTING - ROUTE -----------------------------------------------------------------------
-// app.get("/testListing", async (req, res) => {
-//   let sampleListing = new Listing({
-//     title: "I am the Title.",
-//     description: "I am the description.",
-//     image: {
-//       url: "I am URL",
-//     },
-//     price: 12000,
-//     location: "I am the Location.",
-//     contry: "I am the Contry.",
-//   });
-
-//   await sampleListing.save();
-//   console.log("sample was saved");
-//   res.send("successfull testing");
-// });
-
 app.listen(8080, () => {
-  console.log("server is listening on port 8080.");
+  console.log("server is listening to port 8080.");
 });

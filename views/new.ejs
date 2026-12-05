@@ -3,31 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create</title>
+    <title>New</title>
   </head>
   <body>
     <h1>New List</h1>
-    <br />
-
-    <form method="POST" action="/listings">
+    <form action="/listings" method="POST">
       <label for="title">Title</label>
       <br />
       <input
         type="text"
         name="list[title]"
         id="title"
-        placeholder="enter title"
+        placeholder="Enter title"
       />
+
       <br />
       <br />
 
       <label for="description">Description</label>
       <br />
+
       <textarea
         name="list[description]"
         id="description"
-        placeholder="enter description"
+        placeholder="Enter description"
       ></textarea>
+
       <br />
       <br />
 
@@ -37,19 +38,9 @@
         type="text"
         name="list[price]"
         id="price"
-        placeholder="enter price"
+        placeholder="Enter price"
       />
-      <br />
-      <br />
 
-      <label for="image">Image URL</label>
-      <br />
-      <input
-        type="text"
-        name="list[image]"
-        id="image"
-        placeholder="enter image"
-      />
       <br />
       <br />
 
@@ -59,8 +50,9 @@
         type="text"
         name="list[location]"
         id="location"
-        placeholder="enter location"
+        placeholder="Enter location"
       />
+
       <br />
       <br />
 
@@ -70,8 +62,9 @@
         type="text"
         name="list[country]"
         id="country"
-        placeholder="enter country"
+        placeholder="Enter country"
       />
+
       <br />
       <br />
 
