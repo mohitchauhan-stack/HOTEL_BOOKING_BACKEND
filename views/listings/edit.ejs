@@ -1,66 +1,87 @@
-<% layout("/layouts/boilerplate") %>
+<% layout("./layouts/boilerplate.ejs") %>
+
 <body>
-  <h2>Edit list</h2>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h1 class="mb-4">Edit List</h1>
 
-  <form action="/listings/<%= list._id %>?_method=PUT" method="POST">
-    <label for="title">Title</label>
-    <br />
-    <input
-      type="text"
-      name="list[title]"
-      id="title"
-      value="<%= list.title %>"
-    />
+      <form method="POST" action="/listings/<%= list._id %>?_method=PUT">
+        <div class="mb-3">
+          <label for="title" class="form-label label">Title</label>
+          <br />
+          <input
+            type="text"
+            name="list[title]"
+            id="title"
+            value="<%= list.title %>"
+            class="form-control"
+          />
+        </div>
 
-    <br />
-    <br />
-
-    <label for="description">Description</label>
-    <br />
-
-    <textarea name="list[description]" id="description">
+        <div class="mb-3">
+          <label for="description" class="form-label label">Description</label>
+          <br />
+          <textarea
+            name="list[description]"
+            id="description"
+            class="form-control"
+          >
 <%= list.description %></textarea
-    >
+          >
+        </div>
 
-    <br />
-    <br />
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label label">Price</label>
+            <br />
+            <input
+              type="number"
+              name="list[price]"
+              id="price"
+              value="<%= list.price %>"
+              class="form-control"
+            />
+          </div>
 
-    <label for="price">Price</label>
-    <br />
-    <input
-      type="text"
-      name="list[price]"
-      id="price"
-      value="<%= list.price %>"
-    />
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label label">Country</label>
+            <br />
+            <input
+              type="text"
+              name="list[country]"
+              id="country"
+              value="<%= list.country %>"
+              class="form-control"
+            />
+          </div>
+        </div>
 
-    <br />
-    <br />
+        <div class="mb-3">
+          <label for="image" class="form-label label">Image URL</label>
+          <br />
+          <input
+            type="text"
+            name="list[image][url]"
+            id="image"
+            value="<%= list.image.url %>"
+            class="form-control"
+          />
+        </div>
 
-    <label for="location">Location</label>
-    <br />
-    <input
-      type="text"
-      name="list[location]"
-      id="location"
-      value="<%= list.location %>"
-    />
+        <div class="mb-3">
+          <label for="location" class="form-label label">Location</label>
+          <br />
+          <input
+            type="text"
+            name="list[location]"
+            id="location"
+            value="<%= list.location %>"
+            class="form-control"
+          />
+        </div>
 
-    <br />
-    <br />
-
-    <label for="country">Country</label>
-    <br />
-    <input
-      type="text"
-      name="list[country]"
-      id="country"
-      value="<%= list.country %>"
-    />
-
-    <br />
-    <br />
-
-    <button>Update</button>
-  </form>
+        <button class="btn btn-dark add_btn mt-4">Update</button>
+      </form>
+    </div>
+  </div>
 </body>

@@ -1,70 +1,98 @@
-<% layout("/layouts/boilerplate") %>
+<% layout("./layouts/boilerplate.ejs") %>
 <body>
-  <h1>New List</h1>
-  <form action="/listings" method="POST">
-    <div>
-      <label for="title" class="form-label">Title</label>
-      <br />
-      <input
-        type="text"
-        name="list[title]"
-        id="title"
-        placeholder="Enter title"
-        class="form-control"
-      />
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h3>New list ✍🏻</h3>
+      <form
+        action="/listings"
+        method="post"
+        novalidate
+        class="needs-validation"
+      >
+        <div class="mb-3">
+          <label for="title" class="form-label label">Title</label>
+
+          <br />
+          <input
+            type="text"
+            name="listing[title]"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Enter valid title</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label label">Description</label>
+
+          <br />
+          <textarea
+            name="listing[description]"
+            id="description"
+            class="form-control"
+            required
+          ></textarea>
+          <div class="invalid-feedback">Enter short description</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label label">Image</label>
+
+          <br />
+          <input
+            type="text"
+            name="listing[image][url]"
+            class="form-control"
+            placeholder="enter image url/link"
+          />
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label label">Price</label>
+
+            <br />
+            <input
+              type="text"
+              name="listing[price]"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Enter valid price</div>
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label label">Country</label>
+
+            <br />
+            <input
+              type="text"
+              name="listing[country]"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Enter valid country name</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label label">Location</label>
+
+          <br />
+          <input
+            type="text"
+            name="listing[location]"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Enter valid location name</div>
+        </div>
+
+        <button class="btn btn-dark add_btn">Add</button>
+      </form>
     </div>
+  </div>
 
-    <br />
-    <br />
-
-    <label for="description">Description</label>
-    <br />
-
-    <textarea
-      name="list[description]"
-      id="description"
-      placeholder="Enter description"
-    ></textarea>
-
-    <br />
-    <br />
-
-    <label for="price">Price</label>
-    <br />
-    <input
-      type="text"
-      name="list[price]"
-      id="price"
-      placeholder="Enter price"
-    />
-
-    <br />
-    <br />
-
-    <label for="location">Location</label>
-    <br />
-    <input
-      type="text"
-      name="list[location]"
-      id="location"
-      placeholder="Enter location"
-    />
-
-    <br />
-    <br />
-
-    <label for="country">Country</label>
-    <br />
-    <input
-      type="text"
-      name="list[country]"
-      id="country"
-      placeholder="Enter country"
-    />
-
-    <br />
-    <br />
-
-    <button>Create</button>
-  </form>
+  <br /><br />
 </body>
