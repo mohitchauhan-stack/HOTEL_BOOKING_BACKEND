@@ -7,12 +7,19 @@ body {
 
 .container {
   flex: 1;
+  margin-top: 4rem;
 }
 
 .navbar {
   height: 4rem;
   backdrop-filter: blur(10px);
-  /* background-color: #fa6984; */
+  background-color: #eeeeee;
+}
+
+.navbar-collapse {
+  background-color: #eeeeee;
+  backdrop-filter: blur(10px);
+  padding-inline: 1rem;
 }
 
 .fa-person-hiking {
@@ -78,6 +85,11 @@ body {
 }
 
 /* -- New - From -- */
+.label {
+  font-size: 19px;
+  color: black;
+  font-weight: 900;
+}
 .add_btn {
   background-color: #fa6984 !important;
   border: none !important;
