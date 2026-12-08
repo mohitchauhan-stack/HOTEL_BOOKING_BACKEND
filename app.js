@@ -6,6 +6,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
+const { listSchema } = require("./schema.js");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 app.set("view engine", "ejs");
@@ -53,8 +54,10 @@ app.get(
 app.post(
   "/listings",
   wrapAsync(async (req, res, next) => {
-    if (!req.body.list) {
-      throw new ExpressError(400, "Send valid data for list");
+    let result = listSchema.validate(req.body);
+    console.log(result);
+    if (result.error) {
+      throw new ExpressError(400, result.error);
     }
     const newList = new Listings(req.body.list);
     await newList.save();
