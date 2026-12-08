@@ -33,6 +33,17 @@ app.get("/", (req, res) => {
   res.send("iam root");
 });
 
+// SCHEMA - VALIDATION - MIDDLEWARE -----------------------------------------------------------------------------------
+const validateList = (req, res, next) => {
+  let { error } = listSchema.validate(req.body);
+  if (error) {
+    let errMsg = error.details.map((el) => el.message).join(",");
+    throw new ExpressError(400, errMsg);
+  } else {
+    next();
+  }
+};
+
 // HOME - ROUTE ------------------------------------------------------------------------------------
 app.get(
   "/listings",
@@ -53,12 +64,8 @@ app.get(
 // CREATE - ROUTE ------------------------------------------------------------------------------------
 app.post(
   "/listings",
+  validateList,
   wrapAsync(async (req, res, next) => {
-    let result = listSchema.validate(req.body);
-    console.log(result);
-    if (result.error) {
-      throw new ExpressError(400, result.error);
-    }
     const newList = new Listings(req.body.list);
     await newList.save();
     res.redirect("/listings");
@@ -78,10 +85,8 @@ app.get(
 // UPDATE - ROUTE ------------------------------------------------------------------------------------
 app.put(
   "/listings/:id",
+  validateList,
   wrapAsync(async (req, res) => {
-    if (!req.body.list) {
-      throw new ExpressError(400, "Send valid data for list");
-    }
     let { id } = req.params;
     await Listings.findByIdAndUpdate(id, { ...req.body.list });
     res.redirect(`/listings/${id}`);
