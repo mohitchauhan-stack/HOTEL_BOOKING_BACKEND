@@ -42,10 +42,14 @@ app.get("/listings/new", async (req, res) => {
 });
 
 // CREATE - ROUTE ------------------------------------------------------------------------------------
-app.post("/listings", async (req, res) => {
-  const newList = new Listings(req.body.list);
-  await newList.save();
-  res.redirect("/listings");
+app.post("/listings", async (req, res, next) => {
+  try {
+    const newList = new Listings(req.body.list);
+    await newList.save();
+    res.redirect("/listings");
+  } catch (err) {
+    next(err);
+  }
 });
 
 // EDIT - ROUTE ------------------------------------------------------------------------------------
@@ -74,6 +78,11 @@ app.get("/listings/:id", async (req, res) => {
   let { id } = req.params;
   const list = await Listings.findById(id);
   res.render("./listings/show.ejs", { list });
+});
+
+// ERROR - HANDLING - MIDDLEWARE ------------------------------------------------------------------------------------
+app.use((err, req, res, next) => {
+  res.send("Something went worng");
 });
 
 app.listen(8080, () => {

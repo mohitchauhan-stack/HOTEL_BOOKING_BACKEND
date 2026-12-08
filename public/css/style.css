@@ -101,6 +101,8 @@ body {
 .edit_btn {
   background-color: #fa6984 !important;
   border: none !important;
+  text-decoration: none;
+  color: #eeeeee;
 }
 .edit_btn:hover {
   background-color: #ff4f70 !important;
@@ -108,7 +110,7 @@ body {
 
 /* -- Show - Page -- */
 .show_img {
-  height: 40vh;
+  height: 30vh;
 }
 
 .card_details {

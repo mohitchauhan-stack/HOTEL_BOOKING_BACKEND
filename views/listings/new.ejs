@@ -5,7 +5,7 @@
       <h3>New list ✍🏻</h3>
       <form
         action="/listings"
-        method="post"
+        method="POST"
         novalidate
         class="needs-validation"
       >
@@ -13,12 +13,7 @@
           <label for="title" class="form-label label">Title</label>
 
           <br />
-          <input
-            type="text"
-            name="listing[title]"
-            class="form-control"
-            required
-          />
+          <input type="text" name="list[title]" class="form-control" required />
           <div class="valid-feedback">Looks good!</div>
           <div class="invalid-feedback">Enter valid title</div>
         </div>
@@ -28,7 +23,7 @@
 
           <br />
           <textarea
-            name="listing[description]"
+            name="list[description]"
             id="description"
             class="form-control"
             required
@@ -42,7 +37,7 @@
           <br />
           <input
             type="text"
-            name="listing[image][url]"
+            name="list[image][url]"
             class="form-control"
             placeholder="enter image url/link"
           />
@@ -54,8 +49,8 @@
 
             <br />
             <input
-              type="text"
-              name="listing[price]"
+              type="number"
+              name="list[price]"
               class="form-control"
               required
             />
@@ -68,7 +63,7 @@
             <br />
             <input
               type="text"
-              name="listing[country]"
+              name="list[country]"
               class="form-control"
               required
             />
@@ -82,7 +77,7 @@
           <br />
           <input
             type="text"
-            name="listing[location]"
+            name="list[location]"
             class="form-control"
             required
           />

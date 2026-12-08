@@ -1,22 +1,36 @@
-<% layout("/layouts/boilerplate") %>
-<body>
-  <h1>List details</h1>
-  <ul>
-    <li><%= list.title %></li>
-    <li><%= list.description %></li>
-    <li><%= list.price %></li>
-    <li><%= list.location %></li>
-    <li><%= list.country %></li>
-  </ul>
+<% layout("./layouts/boilerplate.ejs") %>
 
-  <br />
+<div class="row">
+  <div class="col-8 offset-2">
+    <h1><%= list.title %></h1>
 
-  <a href="/listings/<%= list._id %>/edit"> Edit </a>
+    <div class="card">
+      <img
+        src="<%= list.image.url %>"
+        alt="list_image"
+        class="card-img-top show_img"
+      />
+      <div class="card_body mt-4">
+        <p class="mb-2"><b><%= list.title %></b></p>
 
-  <br />
-  <br />
+        <p class="mb-2"><%= list.description %></p>
 
-  <form action="/listings/<%= list._id %>?_method=DELETE" method="post">
-    <button>Delete</button>
-  </form>
-</body>
+        <p class="mb-2">
+          <i><b>&#8377; <%= list.price.toLocaleString("en-IN") %></b></i>
+        </p>
+
+        <p class="mb-2">📍 <%= list.location %></p>
+
+        <p class="mb-2">🌍 <%= list.country %></p>
+      </div>
+    </div>
+
+    <a href="/listings/<%= list._id %>/edit" class="btn btn-dark add_btn"
+      >Edit</a
+    >
+
+    <form method="POST" action="/listings/<%= list._id %>?_method=DELETE">
+      <button class="btn btn-dark add_btn mt-4">Delete</button>
+    </form>
+  </div>
+</div>

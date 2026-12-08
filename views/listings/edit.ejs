@@ -5,7 +5,12 @@
     <div class="col-8 offset-2">
       <h1 class="mb-4">Edit List</h1>
 
-      <form method="POST" action="/listings/<%= list._id %>?_method=PUT">
+      <form
+        method="POST"
+        action="/listings/<%= list._id %>?_method=PUT"
+        novalidate
+        class="needs-validation"
+      >
         <div class="mb-3">
           <label for="title" class="form-label label">Title</label>
           <br />
@@ -15,7 +20,10 @@
             id="title"
             value="<%= list.title %>"
             class="form-control"
+            required
           />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Enter valid title</div>
         </div>
 
         <div class="mb-3">
@@ -25,9 +33,11 @@
             name="list[description]"
             id="description"
             class="form-control"
+            required
           >
 <%= list.description %></textarea
           >
+          <div class="invalid-feedback">Enter short description</div>
         </div>
 
         <div class="row">
@@ -40,7 +50,9 @@
               id="price"
               value="<%= list.price %>"
               class="form-control"
+              required
             />
+            <div class="invalid-feedback">Enter valid price</div>
           </div>
 
           <div class="mb-3 col-md-8">
@@ -52,7 +64,9 @@
               id="country"
               value="<%= list.country %>"
               class="form-control"
+              required
             />
+            <div class="invalid-feedback">Enter valid country name</div>
           </div>
         </div>
 
@@ -65,6 +79,7 @@
             id="image"
             value="<%= list.image.url %>"
             class="form-control"
+            required
           />
         </div>
 
@@ -77,7 +92,9 @@
             id="location"
             value="<%= list.location %>"
             class="form-control"
+            required
           />
+          <div class="invalid-feedback">Enter valid location</div>
         </div>
 
         <button class="btn btn-dark add_btn mt-4">Update</button>
