@@ -53,6 +53,9 @@ app.get(
 app.post(
   "/listings",
   wrapAsync(async (req, res, next) => {
+    if (!req.body.list) {
+      throw new ExpressError(400, "Send valid data for list");
+    }
     const newList = new Listings(req.body.list);
     await newList.save();
     res.redirect("/listings");
@@ -73,6 +76,9 @@ app.get(
 app.put(
   "/listings/:id",
   wrapAsync(async (req, res) => {
+    if (!req.body.list) {
+      throw new ExpressError(400, "Send valid data for list");
+    }
     let { id } = req.params;
     await Listings.findByIdAndUpdate(id, { ...req.body.list });
     res.redirect(`/listings/${id}`);
