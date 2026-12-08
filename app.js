@@ -113,7 +113,8 @@ app.all("/{*splat}", (req, res, next) => {
 // ERROR - HANDLING - MIDDLEWARE ------------------------------------------------------------------------------------
 app.use((err, req, res, next) => {
   let { status = 500, message = "Something went wrong" } = err;
-  res.status(status).send(message);
+  res.render("Error.ejs", { message });
+  // res.status(status).send(message);
 });
 
 app.listen(8080, () => {
