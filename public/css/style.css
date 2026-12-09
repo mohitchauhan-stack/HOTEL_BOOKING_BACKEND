@@ -7,7 +7,7 @@ body {
 
 .container {
   flex: 1;
-  margin-top: 4rem;
+  margin: 4rem 0;
 }
 
 .navbar {
@@ -123,4 +123,14 @@ body {
 }
 .delete_btn:hover {
   background-color: #ff2d54 !important;
+}
+
+.review_btn {
+  background-color: #ffa14f !important;
+  border: none !important;
+  text-decoration: none;
+  color: #eeeeee;
+}
+.review_btn:hover {
+  background-color: #ff9131 !important;
 }
