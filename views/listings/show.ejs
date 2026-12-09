@@ -36,7 +36,7 @@
 
     <div class="mt-5 row">
       <h4>Leave a review</h4>
-      <form action="">
+      <form action="/listings/<%= list._id %>/review" method="POST">
         <div class="col-4 offset-0">
           <label for="rating" class="form-label">Rating</label>
           <input

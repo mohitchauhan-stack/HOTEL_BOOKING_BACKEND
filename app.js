@@ -1,7 +1,8 @@
 const express = require("express");
 const app = express();
 const path = require("path");
-const Listings = require("./models/listing.js");
+const Listing = require("./models/listing.js");
+const Review = require("./models/review.js");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
@@ -18,6 +19,7 @@ app.use(express.static(path.join("./public")));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
+const review = require("./models/review.js");
 main()
   .then(() => {
     console.log("connected to DB");
@@ -48,7 +50,7 @@ const validateList = (req, res, next) => {
 app.get(
   "/listings",
   wrapAsync(async (req, res) => {
-    const allListings = await Listings.find({});
+    const allListings = await Listing.find({});
     res.render("./listings/listings.ejs", { allListings });
   }),
 );
@@ -66,7 +68,7 @@ app.post(
   "/listings",
   validateList,
   wrapAsync(async (req, res, next) => {
-    const newList = new Listings(req.body.list);
+    const newList = new Listing(req.body.list);
     await newList.save();
     res.redirect("/listings");
   }),
@@ -77,7 +79,7 @@ app.get(
   "/listings/:id/edit",
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const list = await Listings.findById(id);
+    const list = await Listing.findById(id);
     res.render("./listings/edit.ejs", { list });
   }),
 );
@@ -88,7 +90,7 @@ app.put(
   validateList,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    await Listings.findByIdAndUpdate(id, { ...req.body.list });
+    await Listing.findByIdAndUpdate(id, { ...req.body.list });
     res.redirect(`/listings/${id}`);
   }),
 );
@@ -98,17 +100,30 @@ app.delete(
   "/listings/:id",
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    await Listings.findByIdAndDelete(id);
+    await Listing.findByIdAndDelete(id);
     res.redirect("/listings");
   }),
 );
+
+// REVIEWS - POST - ROUTE ------------------------------------------------------------------------------------
+app.post("/listings/:id/review", async (req, res) => {
+  let list = await Listing.findById(req.params.id);
+  let newReview = new Review(req.body.review);
+
+  list.reviews.push(newReview);
+
+  await newReview.save();
+  await list.save();
+
+  res.redirect(`/listings/${list.id}`);
+});
 
 // SHOW - ROUTE ------------------------------------------------------------------------------------
 app.get(
   "/listings/:id",
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const list = await Listings.findById(id);
+    const list = await Listing.findById(id);
     res.render("./listings/show.ejs", { list });
   }),
 );
