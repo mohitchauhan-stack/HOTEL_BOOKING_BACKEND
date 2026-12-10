@@ -1,15 +1,12 @@
 const express = require("express");
 const app = express();
 const path = require("path");
-const Listing = require("./models/listing.js");
-const Review = require("./models/review.js");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-const { listSchema, reviewSchema } = require("./schema.js");
 
 const listings = require("./routes/listings.js");
+const reviews = require("./routes/reviews.js");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 app.set("view engine", "ejs");
@@ -21,7 +18,7 @@ app.use(express.static(path.join("./public")));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
-const review = require("./models/review.js");
+
 main()
   .then(() => {
     console.log("connected to DB");
@@ -37,50 +34,11 @@ app.get("/", (req, res) => {
   res.send("iam root");
 });
 
-// SCHEMA - VALIDATION - MIDDLEWARE -----------------------------------------------------------------------------------
-
-const validateReview = (req, res, next) => {
-  let { error } = reviewSchema.validate(req.body);
-  if (error) {
-    let errMsg = error.details.map((el) => el.message).join(",");
-    throw new ExpressError(400, errMsg);
-  } else {
-    next();
-  }
-};
-
 // LISTINGS - ROUTER - USE ------------------------------------------------------------------------------------
 app.use("/listings", listings);
 
-// REVIEWS - POST - ROUTE ------------------------------------------------------------------------------------
-app.post(
-  "/listings/:id/review",
-  validateReview,
-  wrapAsync(async (req, res) => {
-    let list = await Listing.findById(req.params.id);
-    let newReview = new Review(req.body.review);
-
-    list.reviews.push(newReview);
-
-    await newReview.save();
-    await list.save();
-
-    res.redirect(`/listings/${list.id}`);
-  }),
-);
-
-// REVIEWS - DELETE - ROUTE ------------------------------------------------------------------------------------
-app.delete(
-  "/listings/:id/reviews/:reviewId",
-  wrapAsync(async (req, res) => {
-    let { id, reviewId } = req.params;
-
-    await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
-    await Review.findByIdAndDelete(reviewId);
-
-    res.redirect(`/listings/${id}`);
-  }),
-);
+// REVIEWS - ROUTER - USE ------------------------------------------------------------------------------------
+app.use("/listings/:id/reviews", reviews);
 
 // ERROR - HANDLING - MIDDLEWARE - TEST ------------------------------------------------------------------------------------
 app.all("/{*splat}", (req, res, next) => {

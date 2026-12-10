@@ -3,7 +3,7 @@ const router = express.Router();
 
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
-const { listSchema, reviewSchema } = require("../schema.js");
+const { listSchema } = require("../schema.js");
 const Listing = require("../models/listing.js");
 
 // SCHEMA - VALIDATION - MIDDLEWARE -----------------------------------------------------------------------------------
