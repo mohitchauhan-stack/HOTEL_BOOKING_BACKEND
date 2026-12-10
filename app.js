@@ -7,7 +7,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
-const { listSchema } = require("./schema.js");
+const { listSchema, reviewSchema } = require("./schema.js");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 app.set("view engine", "ejs");
@@ -38,6 +38,16 @@ app.get("/", (req, res) => {
 // SCHEMA - VALIDATION - MIDDLEWARE -----------------------------------------------------------------------------------
 const validateList = (req, res, next) => {
   let { error } = listSchema.validate(req.body);
+  if (error) {
+    let errMsg = error.details.map((el) => el.message).join(",");
+    throw new ExpressError(400, errMsg);
+  } else {
+    next();
+  }
+};
+
+const validateReview = (req, res, next) => {
+  let { error } = reviewSchema.validate(req.body);
   if (error) {
     let errMsg = error.details.map((el) => el.message).join(",");
     throw new ExpressError(400, errMsg);
@@ -106,17 +116,21 @@ app.delete(
 );
 
 // REVIEWS - POST - ROUTE ------------------------------------------------------------------------------------
-app.post("/listings/:id/review", async (req, res) => {
-  let list = await Listing.findById(req.params.id);
-  let newReview = new Review(req.body.review);
+app.post(
+  "/listings/:id/review",
+  validateReview,
+  wrapAsync(async (req, res) => {
+    let list = await Listing.findById(req.params.id);
+    let newReview = new Review(req.body.review);
 
-  list.reviews.push(newReview);
+    list.reviews.push(newReview);
 
-  await newReview.save();
-  await list.save();
+    await newReview.save();
+    await list.save();
 
-  res.redirect(`/listings/${list.id}`);
-});
+    res.redirect(`/listings/${list.id}`);
+  }),
+);
 
 // SHOW - ROUTE ------------------------------------------------------------------------------------
 app.get(

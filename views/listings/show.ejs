@@ -36,7 +36,12 @@
 
     <div class="mt-5 row">
       <h4>Leave a review</h4>
-      <form action="/listings/<%= list._id %>/review" method="POST">
+      <form
+        action="/listings/<%= list._id %>/review"
+        method="POST"
+        novalidate
+        class="needs-validation"
+      >
         <div class="col-4 offset-0">
           <label for="rating" class="form-label">Rating</label>
           <input
@@ -54,7 +59,11 @@
             name="review[comment]"
             id="comment"
             class="form-control"
+            required
           ></textarea>
+          <div class="invalid-feedback">
+            Please add some comments for review
+          </div>
         </div>
         <button class="btn btn-dark review_btn mt-4">Leave a review</button>
       </form>
