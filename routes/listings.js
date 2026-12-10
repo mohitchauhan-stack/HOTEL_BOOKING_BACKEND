@@ -1,0 +1,89 @@
+const express = require("express");
+const router = express.Router();
+
+const wrapAsync = require("../utils/wrapAsync.js");
+const ExpressError = require("../utils/ExpressError.js");
+const { listSchema, reviewSchema } = require("../schema.js");
+const Listing = require("../models/listing.js");
+
+// SCHEMA - VALIDATION - MIDDLEWARE -----------------------------------------------------------------------------------
+const validateList = (req, res, next) => {
+  let { error } = listSchema.validate(req.body);
+  if (error) {
+    let errMsg = error.details.map((el) => el.message).join(",");
+    throw new ExpressError(400, errMsg);
+  } else {
+    next();
+  }
+};
+
+// HOME - ROUTE ------------------------------------------------------------------------------------
+router.get(
+  "/",
+  wrapAsync(async (req, res) => {
+    const allListings = await Listing.find({});
+    res.render("./listings/listings.ejs", { allListings });
+  }),
+);
+
+// NEW - ROUTE ------------------------------------------------------------------------------------
+router.get(
+  "/new",
+  wrapAsync(async (req, res) => {
+    res.render("./listings/new.ejs");
+  }),
+);
+
+// CREATE - ROUTE ------------------------------------------------------------------------------------
+router.post(
+  "/",
+  validateList,
+  wrapAsync(async (req, res, next) => {
+    const newList = new Listing(req.body.list);
+    await newList.save();
+    res.redirect("/listings");
+  }),
+);
+
+// EDIT - ROUTE ------------------------------------------------------------------------------------
+router.get(
+  "/:id/edit",
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    const list = await Listing.findById(id);
+    res.render("./listings/edit.ejs", { list });
+  }),
+);
+
+// UPDATE - ROUTE ------------------------------------------------------------------------------------
+router.put(
+  "/:id",
+  validateList,
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    await Listing.findByIdAndUpdate(id, { ...req.body.list });
+    res.redirect(`/listings/${id}`);
+  }),
+);
+
+// DELETE - ROUTE ------------------------------------------------------------------------------------
+router.delete(
+  "/:id",
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    await Listing.findByIdAndDelete(id);
+    res.redirect("/listings");
+  }),
+);
+
+// SHOW - ROUTE ------------------------------------------------------------------------------------
+router.get(
+  "/:id",
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    const list = await Listing.findById(id).populate("reviews");
+    res.render("./listings/show.ejs", { list });
+  }),
+);
+
+module.exports = router;
