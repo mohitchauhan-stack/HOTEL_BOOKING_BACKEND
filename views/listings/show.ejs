@@ -68,5 +68,17 @@
         <button class="btn btn-dark review_btn mt-4">Leave a review</button>
       </form>
     </div>
+
+    <hr />
+
+    <div class="mt-5 row">
+      <h3>All Reviews</h3>
+      <ul>
+        <% for(review of list.reviews) { %>
+          <li><%= review.comment %>, <%= review.rating %> stars</li>
+
+          <% } %>
+      </ul>
+    </div>
   </div>
 </div>
