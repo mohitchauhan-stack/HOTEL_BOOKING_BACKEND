@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const review = require("./review");
+const Review = require("./review.js");
 const { ref } = require("joi");
 
 const listingSchema = new mongoose.Schema({
@@ -45,6 +45,13 @@ const listingSchema = new mongoose.Schema({
       ref: "Review",
     },
   ],
+});
+
+// MONGOOSE - POST - MIDDLEWARE ------------------------------------------------------------------------------------
+listingSchema.post("findOneAndDelete", async (list) => {
+  if (list) {
+    await Review.deleteMany({ _id: { $in: list.reviews } });
+  }
 });
 
 const Listing = mongoose.model("Listing", listingSchema);
