@@ -73,12 +73,17 @@
 
     <div class="mt-5 row">
       <h3>All Reviews</h3>
-      <ul>
+      <div class="row">
         <% for(review of list.reviews) { %>
-          <li><%= review.comment %>, <%= review.rating %> stars</li>
-
-          <% } %>
-      </ul>
+        <div class="review_card col-5 ms-3 mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Reviewer</h5>
+            <p class="card-text"><%= review.comment %></p>
+            <p class="card-text"><%= review.rating %> ⭐️</p>
+          </div>
+        </div>
+        <% } %>
+      </div>
     </div>
   </div>
 </div>
