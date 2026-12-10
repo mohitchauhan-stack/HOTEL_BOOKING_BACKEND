@@ -21,5 +21,4 @@ const reviewSchema = Joi.object({
   }).required(),
 });
 
-module.exports = { listSchema };
-module.exports = { reviewSchema };
+module.exports = { listSchema, reviewSchema };
