@@ -9,6 +9,7 @@ const listings = require("./routes/listings.js");
 const reviews = require("./routes/reviews.js");
 
 const cookieParser = require("cookie-parser");
+const session = require("express-session");
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 app.set("view engine", "ejs");
@@ -18,7 +19,13 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join("./public")));
 
-app.use(cookieParser());
+const sessionOptions = {
+  secret: "mysupersecretcode",
+  resave: false,
+  saveUninitialized: true,
+};
+
+app.use(session(sessionOptions));
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
