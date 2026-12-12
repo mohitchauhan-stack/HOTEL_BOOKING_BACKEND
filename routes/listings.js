@@ -52,6 +52,12 @@ router.get(
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     const list = await Listing.findById(id);
+
+    if (!list) {
+      req.flash("error", "List does not exist !");
+      return res.redirect("/listings");
+    }
+
     res.render("./listings/edit.ejs", { list });
   }),
 );
@@ -87,6 +93,12 @@ router.get(
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     const list = await Listing.findById(id).populate("reviews");
+
+    if (!list) {
+      req.flash("error", "List does not exist !");
+      return res.redirect("/listings");
+    }
+
     res.render("./listings/show.ejs", { list });
   }),
 );
