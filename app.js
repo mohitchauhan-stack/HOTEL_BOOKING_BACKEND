@@ -8,29 +8,8 @@ const ExpressError = require("./utils/ExpressError.js");
 const listings = require("./routes/listings.js");
 const reviews = require("./routes/reviews.js");
 
-const cookieParser = require("cookie-parser");
 const session = require("express-session");
-
-// EJS - SET - UP ----------------------------------------------------------------------------------
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
-app.use(express.urlencoded({ extended: true }));
-app.use(methodOverride("_method"));
-app.engine("ejs", ejsMate);
-app.use(express.static(path.join("./public")));
-
-const sessionOptions = {
-  secret: "mysupersecretcode",
-  resave: false,
-  saveUninitialized: true,
-  cookie: {
-    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-    httpOnly: true,
-  },
-};
-
-app.use(session(sessionOptions));
+const flash = require("connect-flash");
 
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
@@ -45,9 +24,38 @@ async function main() {
   await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
 }
 
+// EJS - SET - UP ----------------------------------------------------------------------------------
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
+app.engine("ejs", ejsMate);
+app.use(express.static(path.join("./public")));
+
+// EXPRESS - SESSIONS - SET - UP ----------------------------------------------------------------------------------
+const sessionOptions = {
+  secret: "mysupersecretcode",
+  resave: false,
+  saveUninitialized: true,
+  cookie: {
+    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    httpOnly: true,
+  },
+};
+
 // INDEX - ROUTE -----------------------------------------------------------------------------------
 app.get("/", (req, res) => {
   res.send("iam root");
+});
+
+app.use(session(sessionOptions));
+app.use(flash());
+
+// FLASH - MIDDLEWARE ------------------------------------------------------------------------------------
+app.use((req, res, next) => {
+  res.locals.success = req.flash("success");
+  next();
 });
 
 // LISTINGS - ROUTER - USE ------------------------------------------------------------------------------------
