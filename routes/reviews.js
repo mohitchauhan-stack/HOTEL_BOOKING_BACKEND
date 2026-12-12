@@ -23,9 +23,9 @@ router.post(
   "/",
   validateReview,
   wrapAsync(async (req, res) => {
-    console.log("Review route reached!");
-    console.log(req.params);
-    console.log(req.body);
+    // console.log("Review route reached!");
+    // console.log(req.params);
+    // console.log(req.body);
     let list = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
 

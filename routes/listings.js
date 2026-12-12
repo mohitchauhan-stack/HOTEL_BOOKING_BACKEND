@@ -41,6 +41,7 @@ router.post(
   wrapAsync(async (req, res, next) => {
     const newList = new Listing(req.body.list);
     await newList.save();
+    req.flash("success", "New List Created !");
     res.redirect("/listings");
   }),
 );
