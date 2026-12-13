@@ -11,6 +11,10 @@ const reviews = require("./routes/reviews.js");
 const session = require("express-session");
 const flash = require("connect-flash");
 
+const passport = require("passport");
+const LocalStrategy = require("passport-local");
+const User = require("./models/user.js");
+
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
 
@@ -51,6 +55,14 @@ app.get("/", (req, res) => {
 
 app.use(session(sessionOptions));
 app.use(flash());
+
+// passport / passport-local / passport-local-mongoose & local-strategy implimentation middlewares --------------------------------
+app.use(passport.initialize());
+app.use(passport.session());
+passport.use(new LocalStrategy(User.authenticate()));
+
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 // FLASH - MIDDLEWARE ------------------------------------------------------------------------------------
 app.use((req, res, next) => {
