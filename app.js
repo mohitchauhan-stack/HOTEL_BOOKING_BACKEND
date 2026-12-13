@@ -74,15 +74,15 @@ app.use((req, res, next) => {
 });
 
 // DEMO - USER - ROUTE ------------------------------------------------------------------------------------
-app.get("/demouser", async (req, res) => {
-  let fakeUser = new User({
-    email: "demo@gamil.com",
-    username: "DemonName",
-  });
+// app.get("/demouser", async (req, res) => {
+//   let fakeUser = new User({
+//     email: "demo@gamil.com",
+//     username: "DemonName",
+//   });
 
-  let registeredUser = await User.register(fakeUser, "helloworld");
-  res.send(registeredUser);
-});
+//   let registeredUser = await User.register(fakeUser, "helloworld");
+//   res.send(registeredUser);
+// });
 
 // LISTINGS - ROUTER - USE ------------------------------------------------------------------------------------
 app.use("/listings", listingRouter);
