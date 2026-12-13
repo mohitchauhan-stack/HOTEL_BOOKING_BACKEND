@@ -5,8 +5,9 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 
-const listings = require("./routes/listings.js");
-const reviews = require("./routes/reviews.js");
+const listingRouter = require("./routes/listingRouter.js");
+const reviewRouter = require("./routes/reviewRouter.js");
+const userRouter = require("./routes/userRouter.js");
 
 const session = require("express-session");
 const flash = require("connect-flash");
@@ -56,7 +57,7 @@ app.get("/", (req, res) => {
 app.use(session(sessionOptions));
 app.use(flash());
 
-// passport / passport-local / passport-local-mongoose & local-strategy implimentation middlewares --------------------------------
+// passport -/- passport-local -/- passport-local-mongoose & local-strategy - implimentation - middlewares --------------------------------
 app.use(passport.initialize());
 app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
@@ -72,11 +73,25 @@ app.use((req, res, next) => {
   next();
 });
 
+// DEMO - USER - ROUTE ------------------------------------------------------------------------------------
+app.get("/demouser", async (req, res) => {
+  let fakeUser = new User({
+    email: "demo@gamil.com",
+    username: "DemonName",
+  });
+
+  let registeredUser = await User.register(fakeUser, "helloworld");
+  res.send(registeredUser);
+});
+
 // LISTINGS - ROUTER - USE ------------------------------------------------------------------------------------
-app.use("/listings", listings);
+app.use("/listings", listingRouter);
 
 // REVIEWS - ROUTER - USE ------------------------------------------------------------------------------------
-app.use("/listings/:id/reviews", reviews);
+app.use("/listings/:id/reviews", reviewRouter);
+
+// USRS - ROUTER - USE ------------------------------------------------------------------------------------
+app.use("/", userRouter);
 
 // ERROR - HANDLING - MIDDLEWARE - TEST ------------------------------------------------------------------------------------
 app.all("/{*splat}", (req, res, next) => {
