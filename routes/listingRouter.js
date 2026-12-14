@@ -6,7 +6,9 @@ const ExpressError = require("../utils/ExpressError.js");
 const { listSchema } = require("../schema.js");
 const Listing = require("../models/listing.js");
 
-// SCHEMA - VALIDATION - MIDDLEWARE -----------------------------------------------------------------------------------
+const { isLoggedIn } = require("../middleware.js");
+
+// SCHEMA - VALIDATION - MIDDLEWARE ------------------------------------------------------------------------------------
 const validateList = (req, res, next) => {
   let { error } = listSchema.validate(req.body);
   if (error) {
@@ -29,6 +31,7 @@ router.get(
 // NEW - ROUTE ------------------------------------------------------------------------------------
 router.get(
   "/new",
+  isLoggedIn,
   wrapAsync(async (req, res) => {
     res.render("./listings/new.ejs");
   }),
@@ -37,6 +40,7 @@ router.get(
 // CREATE - ROUTE ------------------------------------------------------------------------------------
 router.post(
   "/",
+  isLoggedIn,
   validateList,
   wrapAsync(async (req, res, next) => {
     const newList = new Listing(req.body.list);
@@ -49,6 +53,7 @@ router.post(
 // EDIT - ROUTE ------------------------------------------------------------------------------------
 router.get(
   "/:id/edit",
+  isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     const list = await Listing.findById(id);
@@ -65,6 +70,7 @@ router.get(
 // UPDATE - ROUTE ------------------------------------------------------------------------------------
 router.put(
   "/:id",
+  isLoggedIn,
   validateList,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
@@ -78,6 +84,7 @@ router.put(
 // DELETE - ROUTE ------------------------------------------------------------------------------------
 router.delete(
   "/:id",
+  isLoggedIn,
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     await Listing.findByIdAndDelete(id);
