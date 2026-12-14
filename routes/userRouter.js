@@ -48,4 +48,15 @@ router.post(
   },
 );
 
+// LOG - OUT - GET ---------------------------------------------------------------------------------
+router.get("/logout", (req, res, next) => {
+  req.logOut((err) => {
+    if (err) {
+      return next();
+    }
+    req.flash("success", "Log out successfull !");
+    res.redirect("/listings");
+  });
+});
+
 module.exports = router;
