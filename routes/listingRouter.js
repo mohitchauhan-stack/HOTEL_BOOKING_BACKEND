@@ -6,14 +6,10 @@ const Listing = require("../models/listing.js");
 
 const { isLoggedIn, isOwner, validateList } = require("../middleware.js");
 
+const listingController = require("../controllers/listingController.js");
+
 // HOME - ROUTE ------------------------------------------------------------------------------------
-router.get(
-  "/",
-  wrapAsync(async (req, res) => {
-    const allListings = await Listing.find({});
-    res.render("./listings/listings.ejs", { allListings });
-  }),
-);
+router.get("/", wrapAsync(listingController.home));
 
 // NEW - ROUTE ------------------------------------------------------------------------------------
 router.get(
