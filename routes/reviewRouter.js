@@ -6,7 +6,11 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const Review = require("../models/review.js");
 const Listing = require("../models/listing.js");
 
-const { validateReview, isLoggedIn } = require("../middleware.js");
+const {
+  validateReview,
+  isLoggedIn,
+  isReviewAuthor,
+} = require("../middleware.js");
 
 // REVIEWS - POST - ROUTE ------------------------------------------------------------------------------------
 router.post(
@@ -20,7 +24,7 @@ router.post(
     let list = await Listing.findById(req.params.id);
     let newReview = new Review(req.body.review);
     newReview.author = req.user._id;
-    console.log(newReview);
+    // console.log(newReview);
 
     list.reviews.push(newReview);
 
@@ -36,6 +40,8 @@ router.post(
 // REVIEWS - DELETE - ROUTE ------------------------------------------------------------------------------------
 router.delete(
   "/:reviewId",
+  isLoggedIn,
+  isReviewAuthor,
   wrapAsync(async (req, res) => {
     let { id, reviewId } = req.params;
 
