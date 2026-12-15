@@ -109,7 +109,7 @@ router.get(
       return res.redirect("/listings");
     }
 
-    console.log(list.owner.username);
+    // console.log(list.owner.username);
 
     res.render("./listings/show.ejs", { list });
   }),
