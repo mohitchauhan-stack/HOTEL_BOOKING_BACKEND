@@ -44,6 +44,7 @@ router.post(
   validateList,
   wrapAsync(async (req, res, next) => {
     const newList = new Listing(req.body.list);
+    newList.owner = req.user._id;
     await newList.save();
     req.flash("success", "New List Created !");
     res.redirect("/listings");
@@ -99,12 +100,16 @@ router.get(
   "/:id",
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const list = await Listing.findById(id).populate("reviews");
+    const list = await Listing.findById(id)
+      .populate("reviews")
+      .populate("owner");
 
     if (!list) {
       req.flash("error", "List does not exist !");
       return res.redirect("/listings");
     }
+
+    console.log(list.owner.username);
 
     res.render("./listings/show.ejs", { list });
   }),

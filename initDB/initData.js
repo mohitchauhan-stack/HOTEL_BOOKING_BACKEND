@@ -14,6 +14,10 @@ async function main() {
 
 const initBulk = async () => {
   await Listing.deleteMany({});
+  data.data = data.data.map((list) => ({
+    ...list,
+    owner: "6b1fd83e6a471e25b8d52a8a",
+  }));
   await Listing.insertMany(data.data);
   console.log("Bulk data added");
 };
