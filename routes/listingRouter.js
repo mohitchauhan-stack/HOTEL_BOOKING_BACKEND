@@ -94,7 +94,12 @@ router.get(
   wrapAsync(async (req, res) => {
     let { id } = req.params;
     const list = await Listing.findById(id)
-      .populate("reviews")
+      .populate({
+        path: "reviews",
+        populate: {
+          path: "author",
+        },
+      })
       .populate("owner");
 
     if (!list) {
