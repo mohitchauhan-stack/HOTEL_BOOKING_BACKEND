@@ -8,19 +8,31 @@ const { isLoggedIn, isOwner, validateList } = require("../middleware.js");
 
 const listingController = require("../controllers/listingController.js");
 
-// HOME - ROUTE ------------------------------------------------------------------------------------
-router.get("/", wrapAsync(listingController.home));
+// ROUTER.ROUTE - HOME (GET) - CREATE (POST) ------------------------------------------------------------------------------------
+router
+  .route("/")
+  .get(wrapAsync(listingController.home))
+  .post(isLoggedIn, validateList, wrapAsync(listingController.createList));
 
 // NEW - ROUTE ------------------------------------------------------------------------------------
 router.get("/new", isLoggedIn, wrapAsync(listingController.renderNewForm));
 
-// CREATE - ROUTE ------------------------------------------------------------------------------------
-router.post(
-  "/",
-  isLoggedIn,
-  validateList,
-  wrapAsync(listingController.createList),
-);
+// ROUTER.ROUTE - UPDATE (PUT) - DELETE (DELETE) - SHOW (GET) ------------------------------------------------------------------------------------
+router
+  .route("/:id")
+  .put(
+    isOwner,
+    isLoggedIn,
+    validateList,
+    wrapAsync(listingController.updateList),
+  )
+  .delete(
+    isOwner,
+
+    isLoggedIn,
+    wrapAsync(listingController.deleteList),
+  )
+  .get(wrapAsync(listingController.showList));
 
 // EDIT - ROUTE ------------------------------------------------------------------------------------
 router.get(
@@ -30,26 +42,5 @@ router.get(
 
   wrapAsync(listingController.renderEditForm),
 );
-
-// UPDATE - ROUTE ------------------------------------------------------------------------------------
-router.put(
-  "/:id",
-  isOwner,
-  isLoggedIn,
-  validateList,
-  wrapAsync(listingController.updateList),
-);
-
-// DELETE - ROUTE ------------------------------------------------------------------------------------
-router.delete(
-  "/:id",
-  isOwner,
-
-  isLoggedIn,
-  wrapAsync(listingController.deleteList),
-);
-
-// SHOW - ROUTE ------------------------------------------------------------------------------------
-router.get("/:id", wrapAsync(listingController.showList));
 
 module.exports = router;
