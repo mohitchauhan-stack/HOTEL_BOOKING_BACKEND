@@ -2,17 +2,22 @@ const express = require("express");
 const router = express.Router();
 
 const wrapAsync = require("../utils/wrapAsync.js");
-const Listing = require("../models/listing.js");
 
 const { isLoggedIn, isOwner, validateList } = require("../middleware.js");
 
 const listingController = require("../controllers/listingController.js");
 
+const multer = require("multer");
+const upload = multer({ dest: "uploads/" });
+
 // ROUTER.ROUTE - HOME (GET) - CREATE (POST) ------------------------------------------------------------------------------------
 router
   .route("/")
   .get(wrapAsync(listingController.home))
-  .post(isLoggedIn, validateList, wrapAsync(listingController.createList));
+  // .post(isLoggedIn, validateList, wrapAsync(listingController.createList));
+  .post(upload.single("list[image][url]"), (req, res) => {
+    res.send(req.file);
+  });
 
 // NEW - ROUTE ------------------------------------------------------------------------------------
 router.get("/new", isLoggedIn, wrapAsync(listingController.renderNewForm));

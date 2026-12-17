@@ -3,7 +3,13 @@
 <div class="row">
   <div class="col-8 offset-2">
     <h3>New list ✍🏻</h3>
-    <form action="/listings" method="POST" novalidate class="needs-validation">
+    <form
+      action="/listings"
+      method="POST"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
       <div class="mb-3">
         <label for="title" class="form-label label">Title</label>
 
@@ -27,15 +33,10 @@
       </div>
 
       <div class="mb-3">
-        <label for="image" class="form-label label">Image</label>
+        <label for="image" class="form-label label">Upload image</label>
 
         <br />
-        <input
-          type="text"
-          name="list[image][url]"
-          class="form-control"
-          placeholder="enter image url/link"
-        />
+        <input type="file" name="list[image][url]" class="form-control" />
       </div>
 
       <div class="row">
