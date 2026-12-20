@@ -2,8 +2,6 @@ if (process.env.NODE_ENV != "production") {
   require("dotenv").config();
 }
 
-console.log(process.env);
-
 const express = require("express");
 const app = express();
 const path = require("path");
@@ -16,6 +14,7 @@ const reviewRouter = require("./routes/reviewRouter.js");
 const userRouter = require("./routes/userRouter.js");
 
 const session = require("express-session");
+const MongoStore = require("connect-mongo").default;
 const flash = require("connect-flash");
 
 const passport = require("passport");
@@ -25,15 +24,22 @@ const User = require("./models/user.js");
 // DB - CONNECTION ---------------------------------------------------------------------------------
 const mongoose = require("mongoose");
 
-main()
-  .then(() => {
-    console.log("connected to DB");
-  })
-  .catch((err) => console.log(err));
+const DB_URL = process.env.ATLAS_DB_URL;
 
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/wanderlust");
+  await mongoose.connect(DB_URL);
+  console.log("connected to DB");
+
+  const PORT = process.env.PORT || 8080;
+
+  app.listen(PORT, () => {
+    console.log(`server is listening to port ${PORT}.`);
+  });
 }
+
+main().catch((err) => {
+  console.error("Database connection failed:", err);
+});
 
 // EJS - SET - UP ----------------------------------------------------------------------------------
 app.set("view engine", "ejs");
@@ -43,9 +49,22 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join("./public")));
 
+const store = MongoStore.create({
+  mongoUrl: DB_URL,
+  crypto: {
+    secret: process.env.SUPER_SECRET,
+  },
+  touchAfter: 24 * 3600,
+});
+
+store.on("error", (err) => {
+  console.log("ERROR in MONGO SESSION STORE", err);
+});
+
 // EXPRESS - SESSIONS - SET - UP ----------------------------------------------------------------------------------
 const sessionOptions = {
-  secret: "mysupersecretcode",
+  store,
+  secret: process.env.SUPER_SECRET,
   resave: false,
   saveUninitialized: true,
   cookie: {
@@ -56,9 +75,9 @@ const sessionOptions = {
 };
 
 // INDEX - ROUTE -----------------------------------------------------------------------------------
-app.get("/", (req, res) => {
-  res.send("iam root");
-});
+// app.get("/", (req, res) => {
+//   res.send("iam root");
+// });
 
 app.use(session(sessionOptions));
 app.use(flash());
@@ -112,6 +131,6 @@ app.use((err, req, res, next) => {
   // res.status(status).send(message);
 });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080.");
-});
+// app.listen(8080, () => {
+//   console.log("server is listening to port 8080.");
+// });

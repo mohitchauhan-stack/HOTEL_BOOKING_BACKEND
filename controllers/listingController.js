@@ -1,9 +1,19 @@
 const Listing = require("../models/listing");
+const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
+const mapToken = process.env.MAP_TOKEN;
+const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
 // HOME - ROUTE - CONTROLLER ------------------------------------------------------------------------------------
 module.exports.home = async (req, res) => {
-  const allListings = await Listing.find({});
-  res.render("./listings/listings.ejs", { allListings });
+  let { category } = req.query;
+  let filter = {};
+
+  if (category) {
+    filter.category = category;
+  }
+
+  const allListings = await Listing.find(filter);
+  res.render("./listings/listings.ejs", { allListings, category });
 };
 
 // NEW - ROUTE  - CONTROLLER ------------------------------------------------------------------------------------
@@ -13,9 +23,25 @@ module.exports.renderNewForm = async (req, res) => {
 
 // CREATE - ROUTE  - CONTROLLER ------------------------------------------------------------------------------------
 module.exports.createList = async (req, res, next) => {
+  let response = await geocodingClient
+    .forwardGeocode({
+      query: req.body.list.location,
+      limit: 1,
+    })
+    .send();
+
+  let url = req.file.path;
+  let filename = req.file.filename;
+
   const newList = new Listing(req.body.list);
+
   newList.owner = req.user._id;
-  await newList.save();
+  newList.image = { url, filename };
+  newList.geometry = response.body.features[0].geometry;
+
+  let savedList = await newList.save();
+  console.log(savedList);
+
   req.flash("success", "New List Created !");
   res.redirect("/listings");
 };
@@ -52,16 +78,27 @@ module.exports.renderEditForm = async (req, res) => {
     return res.redirect("/listings");
   }
 
-  res.render("./listings/edit.ejs", { list });
+  let originalImgUrl = list.image.url;
+  originalImgUrl = originalImgUrl.replace("/uploads", "/uploads/h_300,w_250");
+
+  res.render("./listings/edit.ejs", { list, originalImgUrl });
 };
 
 // UPDATE - ROUTE  - CONTROLLER ------------------------------------------------------------------------------------
 module.exports.updateList = async (req, res) => {
   let { id } = req.params;
 
-  await Listing.findByIdAndUpdate(id, { ...req.body.list });
-  req.flash("success", "List Updated !");
+  let updatedList = await Listing.findByIdAndUpdate(id, { ...req.body.list });
 
+  if (typeof req.file != "undefined") {
+    let url = req.file.path;
+    let filename = req.file.filename;
+    updatedList.image = { url, filename };
+
+    await updatedList.save();
+  }
+
+  req.flash("success", "List Updated !");
   res.redirect(`/listings/${id}`);
 };
 

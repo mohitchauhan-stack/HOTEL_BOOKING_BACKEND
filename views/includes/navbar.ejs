@@ -1,6 +1,29 @@
+<style>
+  .search_btn {
+    background-color: #fa6984;
+    color: white;
+    border: none ;
+    border-radius: 50px;
+  }
+  .search_btn:hover {
+    color: white;
+    background-color: #ff4f70;
+  }
+
+  .search_btn i {
+    display: inline;
+
+  }
+  .search_inp{
+    border-radius: 25px;
+    padding: .5rem 1.5rem .5rem 1.5rem;
+  }
+  </style>
+
+
 <nav class="navbar navbar-expand-lg bg-body-light sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"
+    <a class="navbar-brand" href="/listings"
       ><i class="fa-solid fa-person-hiking"></i> VoyagerSoul</a
     >
     <button
@@ -13,17 +36,26 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/listings">All Lists</a>
-        <a class="nav-link" href="/listings/new">New List</a>
+        <a class="nav-link" href="/listings">Explore</a>
       </div>
+
       <div class="navbar-nav ms-auto">
-        <% if(!currUser){ %>
-          <a class="nav-link" href="/signup">Sign up</a>
-        <a class="nav-link" href="/login">Log in</a>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2 search_inp" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn search_btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">New List</a>
+
+        <% if((typeof currUser === "undefined" || !currUser)){ %>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+        <a class="nav-link" href="/login"><b>Log in</b></a>
         <% } %>
         <% if(currUser){ %>
-          <a class="nav-link" href="/logout">Log out</a>
+          <a class="nav-link" href="/logout"><b>Log out</b></a>
         <% } %>
         
         

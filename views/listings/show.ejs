@@ -1,5 +1,10 @@
 <% layout("./layouts/boilerplate.ejs") %>
 
+<script>
+  const mapToken = "<%= process.env.MAP_TOKEN %>";
+  const list = <%- JSON.stringify(list) %>;
+</script>
+
 <div class="row">
   <div class="col-8 offset-2">
     <h1><b><%= list.title %></b></h1>
@@ -51,7 +56,7 @@
         class="needs-validation"
       >
 
-          
+
         <div class="col-4 offset-0">
           <label for="rating" class="form-label">Rating</label>
           <fieldset class="starability-slot">
@@ -88,9 +93,10 @@
     <% } %>
 
 
+    <% if(list.reviews.length > 0){ %>
     <div class="mt-5 row">
-      <h3>Reviews</h3>
       <div class="row">
+        <h3>Reviews</h3>
         <% for(review of list.reviews) { %>
         <div class="review_card col-5 ms-3 mb-3">
           <div class="card-body">
@@ -107,5 +113,19 @@
         <% } %>
       </div>
     </div>
+
+    <hr>
+
+    <% } %>
+
+
+    <div class="mt-5 mb-3">
+      <h4>Where you'll be 📍</h4>
+      <div id="map"></div>
+
+    </div>
   </div>
 </div>
+
+
+<script src="/js/map.js"></script>

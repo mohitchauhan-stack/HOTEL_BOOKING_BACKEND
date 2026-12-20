@@ -10,6 +10,7 @@
         action="/listings/<%= list._id %>?_method=PUT"
         novalidate
         class="needs-validation"
+        enctype="multipart/form-data"
       >
         <div class="mb-3">
           <label for="title" class="form-label label">Title</label>
@@ -70,16 +71,27 @@
           </div>
         </div>
 
+        <div class="mb-3 col-md-8">
+          <label for="original_list_image" class="form-label label"
+            >Original list image</label
+          >
+          <br />
+          <img
+            src="<%= originalImgUrl %>"
+            height="200"
+            width="200"
+            alt="original_list_image"
+          />
+        </div>
+
         <div class="mb-3">
-          <label for="image" class="form-label label">Image URL</label>
+          <label for="image" class="form-label label">Upload new image</label>
           <br />
           <input
-            type="text"
+            type="file"
             name="list[image][url]"
             id="image"
-            value="<%= list.image.url %>"
             class="form-control"
-            required
           />
         </div>
 
