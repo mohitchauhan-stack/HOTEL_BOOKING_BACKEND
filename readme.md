@@ -4,7 +4,7 @@
 
 VoyagerSoul is a full-stack travel and accommodation platform inspired by the idea of making travel discovery easier. Users can explore listings, discover destinations, and create their own accommodation listings with images and location details.
 
-🔗 **Live Demo:** [hillVoyager](https://voyagersoul.onrender.com/listings)
+🔗 **Live Demo:** [VoyagerSoul](https://voyagersoul.onrender.com/listings)
 
 ---
 
